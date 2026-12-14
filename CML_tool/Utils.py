@@ -66,7 +66,7 @@ def read_pickle_stream(path, filename, subset_size=None):
     data_list = []
 
     with open(os.path.join(path, filename), "rb") as f:
-        while subset_size is None or len(dat_list) < subset_size:
+        while subset_size is None or len(data_list) < subset_size:
             try:
                 data_list.append(pd.compat.pickle_compat.load(f))
             except EOFError:
