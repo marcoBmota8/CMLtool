@@ -8,6 +8,8 @@ import pickle
 import tqdm
 import math
 
+from pandas.compat.pickle_compat import Unpickler
+
 logger = logging.getLogger()
 logger.setLevel(logging.INFO)
 
@@ -68,7 +70,7 @@ def read_pickle_stream(path, filename, subset_size=None):
     with open(os.path.join(path, filename), "rb") as f:
         while subset_size is None or len(data_list) < subset_size:
             try:
-                data_list.append(pd.compat.pickle_compat.load(f))
+                data_list.append(Unpickler(f).load())
             except EOFError:
                 break
 
